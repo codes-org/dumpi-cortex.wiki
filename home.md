@@ -1,7 +1,5 @@
 # Tutorial
 
-This tutorial will guide you through the installation process of dumpi-cortex and its usage.
-
 ## Installing
 
 ### Required dependencies
