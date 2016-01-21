@@ -14,12 +14,12 @@ Download the source code:
 ```
 git clone git@xgitlab.cels.anl.gov:mdorier/dumpi-cortex.git
 ```
-Compile it:
+Compile it (make sure your CC environment variable points to an MPI compiler):
 ```
 cd dumpi-cortex
 cmake -G "Unix Makefiles" -DDUMPI_ROOT:PATH=/path/to/dumpi -DCMAKE_INSTALL_PREFIX:PATH=/where/you/want/to/install
 make
-make instakk
+make install
 ```
 
 [Continue the tutorial...](using-dumpi-cortex)
