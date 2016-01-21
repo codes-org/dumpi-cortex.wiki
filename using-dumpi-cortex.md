@@ -124,7 +124,12 @@ int main(int argc, char** argv) {
         return 0;
 }
 
-int cortex_translate_MPI_Init(const dumpi_init *prm, uint16_t thread, const dumpi_time *cpu, const dumpi_time *wall, const dumpi_perfinfo *perf, void *uarg) {
+int cortex_translate_MPI_Init(const dumpi_init *prm, 
+                              uint16_t thread, 
+                              const dumpi_time *cpu,
+                              const dumpi_time *wall,
+                              const dumpi_perfinfo *perf,
+                              void *uarg) {
         printf("overloaded cortex_translate_MPI_Init called\n");
         cortex_post_MPI_Init(prm,thread,cpu,wall,perf,uarg);
         return 0;
