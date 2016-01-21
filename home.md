@@ -10,18 +10,4 @@ TODO
 
 TODO
 
-## Using dumpi-cortex
-
-TODO
-
-### Reading a DUMPI file
-
-TODO
-
-### Adding a translation function
-
-TODO
-
-### Posting MPI events
-
-TODO
+[Continue the tutorial...](using-dumpi-cortex)
