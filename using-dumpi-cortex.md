@@ -13,6 +13,10 @@ dumpi-cortex's API is very similar to that of libundumpi (the reader part of DUM
 #include <cortex/post.h>
 #include <string.h>
 
+/**
+ * This function with be called whenever MPI_Init is encountered when
+ * reading the DUMPI file.
+ */
 static int handleDUMPIInit(const dumpi_init *prm, uint16_t thread,
                         const dumpi_time *cpu, const dumpi_time *wall,
                         const dumpi_perfinfo *perf, void *uarg) {
@@ -29,6 +33,7 @@ int main(int argc, char** argv) {
 
         const char* filename = argv[1];
 
+        /* Open a DUMPI file and get a cortex_dumpi_profile pointer */
         cortex_dumpi_profile* profile = cortex_undumpi_open(filename);
 
         if(!profile) {
@@ -36,14 +41,18 @@ int main(int argc, char** argv) {
                 exit(-1);
         }
 
+        /* Create a set of callbacks to associate with MPI calls */
         libundumpi_callbacks cbacks;
         memset(&cbacks,0,sizeof(cbacks));
         cbacks.on_init = handleDUMPIInit;
 
+        /* Start reading the file */
         cortex_dumpi_start_stream_read(profile);
 
+        /* Read the stream of function calls from the file */
         cortex_undumpi_read_stream(profile,&cbacks,NULL);
 
+        /* Close the file */
         cortex_undumpi_close(profile);
 
         return 0;
