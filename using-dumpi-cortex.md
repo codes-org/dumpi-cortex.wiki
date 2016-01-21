@@ -6,6 +6,8 @@ In the following tutorial, we will learn how to read
 
 ### Reading a DUMPI file
 
+dumpi-cortex's API is very similar to that of libundumpi (the reader part of DUMPI). It exposes the same set of functions, but prefixed by `cortex_`. The following code sample illustrates how to read a DUMPI file with the dumpi-cortex API and install a callback so that a message is printed on `stdout` when MPI_Init is encountered.
+
 ```c
 #include <cortex/cortex.h>
 #include <cortex/post.h>
@@ -47,6 +49,7 @@ int main(int argc, char** argv) {
         return 0;
 }
 ```
+Note that contrary to DUMPI's API, you don't need to define all the callbacks when creating your libundumpi_callbacks structure; default callbacks are provided that simply do nothing of their corresponding MPI call.
 
 ### Adding a translation function
 
