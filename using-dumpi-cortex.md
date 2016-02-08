@@ -12,7 +12,7 @@ dumpi-cortex's API is very similar to that of libundumpi (the reader part of DUM
 #include <string.h>
 
 /**
- * This function with be called whenever MPI_Init is encountered when
+ * This function will be called whenever MPI_Init is encountered when
  * reading the DUMPI file.
  */
 static int handleDUMPIInit(const dumpi_init *prm, uint16_t thread,
