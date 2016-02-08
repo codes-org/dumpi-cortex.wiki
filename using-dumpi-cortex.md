@@ -2,8 +2,6 @@
 
 ## Using dumpi-cortex
 
-In the following tutorial, we will learn how to read 
-
 ### Reading a DUMPI file
 
 dumpi-cortex's API is very similar to that of libundumpi (the reader part of DUMPI). It exposes the same set of functions, but prefixed by `cortex_`. The following code sample illustrates how to read a DUMPI file with the dumpi-cortex API and install a callback so that a message is printed on `stdout` when MPI_Init is encountered.
