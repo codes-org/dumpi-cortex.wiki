@@ -65,3 +65,4 @@ To compile this example, make sure to link against libcortex (-lcortex).
 The point of dumpi-cortex is to be able to translate an MPI call (a collective communication, for instance) into a set of other MPI calls (point to point, for instance). Cortex comes with a set of translation functions that convert MPI collectives into point-to-point the way MPICH would execute them. This translation can be enabled by changing CORTEX_NO_TRANSLATION into CORTEX_MPICH_TRANSLATION in the above code. You will also have to add `#include <cortex/mpich-cortex.h>`, and to compile against  libcortex-mpich (-lcortex-mpich must come before -lcortex in the linker command).
 
 [Continue the tutorial...](implementing-translations)
+
