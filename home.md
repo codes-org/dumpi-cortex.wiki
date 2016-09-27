@@ -4,7 +4,7 @@
 
 ### Required dependencies
 
-dumpi-cortex requires DUMPI (which can be found [here](https://bitbucket.org/sst-ca/dumpi/overview)) and CMake (version 2.8 or greater).
+dumpi-cortex requires DUMPI (which can be found [here](https://github.com/sstsimulator/sst-dumpi)) and CMake (version 2.8 or greater).
 
 ### Compiling dumpi-cortex
 
