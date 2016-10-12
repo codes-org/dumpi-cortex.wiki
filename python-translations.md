@@ -5,13 +5,13 @@
 ### The C part
 
 In your C program that reads DUMPI traces add the cortex-python header:
-```
+```c
 #include <cortex/cortex-python.h>
 ```
 
 After the call to `cortex_dumpi_start_stream_read`, add the following:
 
-```
+```c
 cortex_python_set_module("MyAwesomeTranslator","MyTranslator");
 cortex_undumpi_read_stream(profile, &cbacks, CORTEX_PYTHON_TRANSLATION, NULL);
 ```
