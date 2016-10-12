@@ -16,7 +16,7 @@ cortex_python_set_module("MyAwesomeTranslator","MyTranslator");
 cortex_undumpi_read_stream(profile, &cbacks, CORTEX_PYTHON_TRANSLATION, NULL);
 ```
 
-Link your program with libcortex-python (you don't need to link against libcortex-mpich).
+Link your program with libcortex-python (in addition to libcortex. You don't need to link against libcortex-mpich).
 
 ### The Python part
 
