@@ -29,5 +29,6 @@ To enable Python, add the following flags to your cmake command:
 ```
 -DPYTHON_ROOT=/path/to/where/python/is/installed -DBOOST_ROOT=/path/to/where/boost/is/installed
 ```
+Cmake should detect the location of the Python and boost Python libraries and enable Python support. When compiling, you should obtain a libcortex-python.a file in addition to the normal libcortex.a and libcortex-mpich.a.
 
 [Continue the tutorial...](using-dumpi-cortex)
