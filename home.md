@@ -27,7 +27,7 @@ make install
 To enable Python, add the following flags to your cmake command:
 
 ```
--DPYTHON_ROOT=/path/to/where/python/is/installed -DBoost_ROOT=/path/to/where/boost/is/installed
+-DPYTHON_ROOT=/path/to/where/python/is/installed -DBOOST_ROOT=/path/to/where/boost/is/installed
 ```
 
 [Continue the tutorial...](using-dumpi-cortex)
