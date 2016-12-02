@@ -72,3 +72,5 @@ Note that datatypes and communicators are defined as integers, and Cortex does n
 Remember, once again, that you are translating a trace, not actually executing an MPI code. cortex.MPI_Recv won't pause until someone (who would that be anyway?) sends something. It simply generates an MPI_Recv event.
 
 **Note:** You can pass NULL for the class name (second argument or cortex_python_set_module), in which case the translation functions are expected to be defined in the global scope instead of inside the class. 
+
+[Continue: Using an Event Generator](python-generator)
