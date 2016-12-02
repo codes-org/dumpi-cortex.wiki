@@ -70,3 +70,5 @@ The cortex module also provides a few functions:
 Note that datatypes and communicators are defined as integers, and Cortex does no bookkeeping of these handles. If you see an MPI_Comm_dup event, it is your task (if you find it necessary) to record that the output handle is a copy of the input handle. In other words, if you want to keep track of which communicators are being created and how, you need to provide translation functions for the communicator manipulation functions (MPI_Comm_dup, MPI_Comm_split, etc.). Same for datatypes.
 
 Remember, once again, that you are translating a trace, not actually executing an MPI code. cortex.MPI_Recv won't pause until someone (who would that be anyway?) sends something. It simply generates an MPI_Recv event.
+
+**Note:** You can pass NULL for the class name (second argument or cortex_python_set_module), in which case the translation functions are expected to be defined in the global scope instead of inside the class. 
