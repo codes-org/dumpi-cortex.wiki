@@ -57,7 +57,7 @@ The prototype for such translation functions will always be the same: MPI_Someth
 
 A useful way of knowing what arguments are passed to a particular function is to display the content of `args`. Remember that this is a trace reader, not an actual implementation of MPI. You are processing an event, that is, the full representation of an MPI call and its results.
 
-To post MPI events, use `cortex.MPI_Something(thread,...)`, where the list of expected arguments are the same as the MPI_Something you would implement yourself. In the above code fore example, we translate an MPI_Bcast into an algorithm where each non-root process calls MPI_Recv and the root process loops over all destination and calls MPI_Send for each of them.
+To post MPI events, use `cortex.MPI_Something(thread,...)`, [where the list of expected arguments are provided here](python-args). In the above code fore example, we translate an MPI_Bcast into an algorithm where each non-root process calls MPI_Recv and the root process loops over all destination and calls MPI_Send for each of them.
 
 The cortex module also provides a few functions:
   * `cortex.is_mpi_comm_world(comm)` returns true if the provided communicator handle is MPI_COMM_WORLD;
@@ -67,7 +67,7 @@ The cortex module also provides a few functions:
   * `cortex.is_basic_datatype(t)` returns true if the provided datatype handle is one of MPI's basic datatypes;
   * `cortex.datatype_size(t)` returns the size of a basic datatype, in bytes (0 for user-defined datatypes);
 
-Note that datatypes and communicators are defined as integers, and Cortex does no bookkeeping of these handles. If you see an MPI_Comm_dup event, it is your task (if you find it necessary) to record that the output handle is a copy of the input handle. In other words, if you want to keep track of which communicators are being created and how, you need to provide translation functions for the communicator manipulation functions (MPI_Comm_dup, MPI_Comm_split, etc.). Same for datatypes.
+Note that most MPI types such as datatypes, communicators, groups, etc. are defined as integer handles, and Cortex does no bookkeeping of these handles. If you see an MPI_Comm_dup event, it is your task (if you find it necessary) to record that the output handle is a copy of the input handle. In other words, if you want to keep track of which communicators are being created and how, you need to provide translation functions for the communicator manipulation functions (MPI_Comm_dup, MPI_Comm_split, etc.). For datatypes, bookkeeping is provided by Cortex.
 
 Remember, once again, that you are translating a trace, not actually executing an MPI code. cortex.MPI_Recv won't pause until someone (who would that be anyway?) sends something. It simply generates an MPI_Recv event.
 
