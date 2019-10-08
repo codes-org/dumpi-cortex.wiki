@@ -32,7 +32,8 @@ int main(int argc, char** argv) {
         const char* filename = argv[1];
 
         /* Open a DUMPI file and get a cortex_dumpi_profile pointer */
-        cortex_dumpi_profile* profile = cortex_undumpi_open(filename);
+        /* job id : 0, size of MPI_COMM_WORLD : 1, rank in MPI_COMM_WORLD : 0 */
+        cortex_dumpi_profile* profile = cortex_undumpi_open(filename, 0, 1, 0);
 
         if(!profile) {
                 fprintf(stderr,"Unable to open file %s\n",filename);
@@ -62,7 +63,7 @@ To compile this example, make sure to link against libcortex (-lcortex).
 
 ### Enabling translations
 
-The point of dumpi-cortex is to be able to translate an MPI call (a collective communication, for instance) into a set of other MPI calls (point to point, for instance). Cortex comes with a set of translation functions that convert MPI collectives into point-to-point the way MPICH would execute them. This translation can be enabled by changing CORTEX_NO_TRANSLATION into CORTEX_MPICH_TRANSLATION in the above code. You will also have to add `#include <cortex/mpich-cortex.h>`, and to compile against  libcortex-mpich (-lcortex-mpich must come before -lcortex in the linker command).
+The point of dumpi-cortex is to be able to translate an MPI call (a collective communication, for instance) into a set of other MPI calls (point to point, for instance). Cortex comes with a set of translation functions that convert MPI collectives into point-to-point the way MPICH would execute them. This translation can be enabled by changing CORTEX_NO_TRANSLATION into CORTEX_MPICH_TRANSLATION in the above code. You will also have to add `#include <cortex/cortex-mpich.h>`, and to compile against  libcortex-mpich (-lcortex-mpich must come before -lcortex in the linker command).
 
 [Continue the tutorial...](implementing-translations)
 
